@@ -10,13 +10,71 @@ A simple .NET implementation of the document processing queue from the assignmen
 | `DocumentProcessingQueue.cs` | The queue implementation |
 | `Program.cs` | A demo: 10 documents, 1 second each, document 4 fails |
 
-## Run
+## Build and run
 
-Requires the .NET 10 SDK.
+### Prerequisites
+
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0). Check it is installed with:
+
+  ```
+  dotnet --version
+  ```
+
+  The version should start with `10.`.
+
+### Get the code
+
+```
+git clone https://github.com/kattasandeep/OpenTextDotnetAssignment.git
+cd OpenTextDotnetAssignment
+```
+
+### Build
+
+```
+dotnet build
+```
+
+This restores packages and compiles the project into `bin/Debug/net10.0/`. A successful build ends with
+`Build succeeded` and 0 errors.
+
+### Run
 
 ```
 dotnet run
 ```
+
+`dotnet run` builds the project first if needed, so you can skip `dotnet build`. The demo takes about 5 seconds
+and then exits.
+
+### Expected output
+
+Timestamps will differ. Documents that start or finish in the same millisecond can print in any order.
+
+```
+All 10 documents enqueued (Enqueue did not wait).
+15:22:39.615  Started   document 1
+15:22:39.615  Started   document 2
+15:22:39.615  Started   document 3
+15:22:40.654  Completed document 1
+15:22:40.654  Completed document 2
+15:22:40.655  Started   document 4
+15:22:40.655  Started   document 5
+15:22:40.655  Completed document 3
+15:22:40.655  Started   document 6
+...
+Document 4 failed: file is corrupt
+15:22:41.662  Completed document 4
+...
+15:22:43.681  Completed document 10
+Queue stopped.
+```
+
+What to look for:
+
+- `Enqueue` returns right away: the "All 10 documents enqueued" line prints before any document finishes.
+- No more than 3 documents are in progress at once, and they start in order 1 to 10.
+- Document 4 fails, but documents 5 to 10 are still processed.
 
 ## How it works
 
